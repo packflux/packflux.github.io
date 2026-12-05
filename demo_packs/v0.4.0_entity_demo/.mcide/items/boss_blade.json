@@ -1,0 +1,67 @@
+{
+  "id": "boss_blade",
+  "name": "Boss Blade",
+  "name_color": "gold",
+  "name_bold": true,
+  "lore": [
+    "Forged in PackForge v0.4.0",
+    "Wielded by the Arcane Golem"
+  ],
+  "lore_color": "gray",
+  "base_item": "minecraft:netherite_sword",
+  "rarity": "epic",
+  "use_custom_model": true,
+  "texture": "entmod:item/boss_blade",
+  "model_parent": "minecraft:item/generated",
+  "max_stack_size": 1,
+  "max_damage": 0,
+  "unbreakable": false,
+  "glint": "on",
+  "glider": false,
+  "hide_tooltip": false,
+  "use_cooldown_seconds": 0.0,
+  "use_cooldown_group": "entmod:boss_blade",
+  "extra_custom_data": "",
+  "attribute_modifiers": [
+    {
+      "type": "minecraft:attack_damage",
+      "id": "entmod:boss_blade_mod_1",
+      "amount": 11.0,
+      "operation": "add_value",
+      "slot": "mainhand"
+    }
+  ],
+  "equippable": {
+    "enabled": false,
+    "slot": "head",
+    "equip_sound": "minecraft:item.armor.equip_generic",
+    "asset_id": "",
+    "camera_overlay": "",
+    "dispensable": true,
+    "swappable": true,
+    "damage_on_hurt": true,
+    "equip_on_interact": false
+  },
+  "consumable": {
+    "enabled": false,
+    "consume_seconds": 1.6,
+    "animation": "eat",
+    "has_consume_particles": true,
+    "food_enabled": false,
+    "nutrition": 4,
+    "saturation": 2.4,
+    "can_always_eat": true
+  },
+  "combat": {
+    "weapon_enabled": false,
+    "item_damage_per_attack": 1,
+    "disable_blocking_for_seconds": 0.0,
+    "swing_type": "",
+    "swing_duration": 6,
+    "attack_range_enabled": false,
+    "min_reach": 0.0,
+    "max_reach": 4.5,
+    "hitbox_margin": 0.3
+  },
+  "listeners": []
+}

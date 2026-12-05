@@ -1,0 +1,36 @@
+{
+  "id": "arcane_ore",
+  "name": "Arcane Ore",
+  "name_color": "aqua",
+  "name_bold": true,
+  "rarity": "uncommon",
+  "lore": [],
+  "backing_block": "minecraft:deepslate",
+  "drop_self": true,
+  "interactive": false,
+  "bright": true,
+  "place_sound": "minecraft:block.stone.place",
+  "break_sound": "minecraft:block.stone.break",
+  "pattern": "ore",
+  "base_color": "#263044",
+  "accent_color": "#38bdf8",
+  "texture": "blkdemo:block/arcane_ore",
+  "block_tag": "blkdemo.blk.arcane_ore",
+  "place_tag": "blkdemo.blk.place.arcane_ore",
+  "listeners": [
+    {
+      "hook": "on_place",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "blkdemo:blocks/arcane_ore/on_place",
+      "handler_path": "datapack/data/blkdemo/function/blocks/arcane_ore/on_place.mcfunction"
+    },
+    {
+      "hook": "on_break",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "blkdemo:blocks/arcane_ore/on_break",
+      "handler_path": "datapack/data/blkdemo/function/blocks/arcane_ore/on_break.mcfunction"
+    }
+  ]
+}

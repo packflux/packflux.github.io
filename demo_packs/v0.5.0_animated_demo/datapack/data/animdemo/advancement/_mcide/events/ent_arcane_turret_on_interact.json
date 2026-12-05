@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "nbt": "{Tags:[\"animdemo.ent.arcane_turret\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "animdemo:_mcide/events/ent_arcane_turret_on_interact"
+  }
+}

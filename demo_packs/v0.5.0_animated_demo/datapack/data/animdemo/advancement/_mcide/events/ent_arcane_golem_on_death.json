@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "nbt": "{Tags:[\"animdemo.ent.arcane_golem\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "animdemo:_mcide/events/ent_arcane_golem_on_death"
+  }
+}

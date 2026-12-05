@@ -1,0 +1,68 @@
+{
+  "id": "turret_kit",
+  "name": "Arcane Turret Kit",
+  "name_color": "light_purple",
+  "name_bold": true,
+  "lore": [
+    "Right-click to deploy an Arcane Turret",
+    "Punch a turret 3 times to dismantle & pick it up"
+  ],
+  "lore_color": "gray",
+  "base_item": "minecraft:carrot_on_a_stick",
+  "rarity": "rare",
+  "use_custom_model": true,
+  "texture": "animdemo:item/turret_kit",
+  "model_parent": "minecraft:item/generated",
+  "max_stack_size": 1,
+  "max_damage": 0,
+  "unbreakable": false,
+  "glint": "on",
+  "glider": false,
+  "hide_tooltip": false,
+  "use_cooldown_seconds": 0.5,
+  "use_cooldown_group": "animdemo:turret_kit",
+  "extra_custom_data": "",
+  "attribute_modifiers": [],
+  "equippable": {
+    "enabled": false,
+    "slot": "head",
+    "equip_sound": "minecraft:item.armor.equip_generic",
+    "asset_id": "",
+    "camera_overlay": "",
+    "dispensable": true,
+    "swappable": true,
+    "damage_on_hurt": true,
+    "equip_on_interact": false
+  },
+  "consumable": {
+    "enabled": false,
+    "consume_seconds": 1.6,
+    "animation": "eat",
+    "has_consume_particles": true,
+    "food_enabled": false,
+    "nutrition": 4,
+    "saturation": 2.4,
+    "can_always_eat": true
+  },
+  "combat": {
+    "weapon_enabled": false,
+    "item_damage_per_attack": 1,
+    "disable_blocking_for_seconds": 0.0,
+    "swing_type": "",
+    "swing_duration": 6,
+    "attack_range_enabled": false,
+    "min_reach": 0.0,
+    "max_reach": 4.5,
+    "hitbox_margin": 0.3
+  },
+  "listeners": [
+    {
+      "hook": "on_use",
+      "enabled": true,
+      "slot": "mainhand",
+      "cooldown_ticks": 5,
+      "handler": "animdemo:items/turret_kit/on_use",
+      "handler_path": "datapack/data/animdemo/function/items/turret_kit/on_use.mcfunction"
+    }
+  ]
+}

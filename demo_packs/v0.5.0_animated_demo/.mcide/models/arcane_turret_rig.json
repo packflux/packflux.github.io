@@ -1,0 +1,411 @@
+{
+  "id": "arcane_turret_rig",
+  "name": "Arcane Turret Rig",
+  "rig_tag": "animdemo.rig.arcane_turret_rig",
+  "scale": 1.2,
+  "mount_y_offset": 0.0,
+  "bright": true,
+  "texture": "animdemo:item/rig_arcane_turret_rig",
+  "palette": {
+    "primary": "#302844",
+    "trim": "#eab308",
+    "glow": "#a855f7"
+  },
+  "bones": [
+    {
+      "id": "base",
+      "parent": "",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cubes": [
+        {
+          "name": "pedestal",
+          "from": [
+            -7.0,
+            0.0,
+            -7.0
+          ],
+          "to": [
+            7.0,
+            3.0,
+            7.0
+          ],
+          "uv": "armor",
+          "front_uv": ""
+        },
+        {
+          "name": "collar",
+          "from": [
+            -5.0,
+            3.0,
+            -5.0
+          ],
+          "to": [
+            5.0,
+            6.0,
+            5.0
+          ],
+          "uv": "trim",
+          "front_uv": ""
+        },
+        {
+          "name": "pillar",
+          "from": [
+            -2.5,
+            6.0,
+            -2.5
+          ],
+          "to": [
+            2.5,
+            14.0,
+            2.5
+          ],
+          "uv": "core",
+          "front_uv": ""
+        }
+      ]
+    },
+    {
+      "id": "head_turret",
+      "parent": "base",
+      "pivot": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cubes": [
+        {
+          "name": "housing",
+          "from": [
+            -4.5,
+            13.0,
+            -4.5
+          ],
+          "to": [
+            4.5,
+            21.0,
+            5.5
+          ],
+          "uv": "armor",
+          "front_uv": "face"
+        },
+        {
+          "name": "fin_l",
+          "from": [
+            4.5,
+            14.0,
+            -3.0
+          ],
+          "to": [
+            7.0,
+            20.0,
+            4.0
+          ],
+          "uv": "trim",
+          "front_uv": ""
+        },
+        {
+          "name": "fin_r",
+          "from": [
+            -7.0,
+            14.0,
+            -3.0
+          ],
+          "to": [
+            -4.5,
+            20.0,
+            4.0
+          ],
+          "uv": "trim",
+          "front_uv": ""
+        },
+        {
+          "name": "sensor",
+          "from": [
+            -2.0,
+            21.0,
+            -2.0
+          ],
+          "to": [
+            2.0,
+            24.0,
+            2.0
+          ],
+          "uv": "core",
+          "front_uv": ""
+        }
+      ]
+    },
+    {
+      "id": "barrel",
+      "parent": "head_turret",
+      "pivot": [
+        0.0,
+        17.0,
+        5.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cubes": [
+        {
+          "name": "rail_l",
+          "from": [
+            1.2,
+            15.5,
+            4.0
+          ],
+          "to": [
+            3.5,
+            18.5,
+            13.0
+          ],
+          "uv": "trim",
+          "front_uv": ""
+        },
+        {
+          "name": "rail_r",
+          "from": [
+            -3.5,
+            15.5,
+            4.0
+          ],
+          "to": [
+            -1.2,
+            18.5,
+            13.0
+          ],
+          "uv": "trim",
+          "front_uv": ""
+        },
+        {
+          "name": "muzzle",
+          "from": [
+            -1.2,
+            16.2,
+            4.0
+          ],
+          "to": [
+            1.2,
+            17.8,
+            14.0
+          ],
+          "uv": "core",
+          "front_uv": ""
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "id": "scan",
+      "name": "Radar Sweep",
+      "length_ticks": 40,
+      "loop": true,
+      "step_ticks": 5,
+      "keyframes": {
+        "head_turret": [
+          {
+            "tick": 0,
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              -45.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "ease"
+          },
+          {
+            "tick": 20,
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              45.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "ease"
+          },
+          {
+            "tick": 40,
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              -45.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "ease"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire",
+      "name": "Railgun Recoil",
+      "length_ticks": 12,
+      "loop": false,
+      "step_ticks": 2,
+      "keyframes": {
+        "barrel": [
+          {
+            "tick": 0,
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "linear"
+          },
+          {
+            "tick": 2,
+            "pos": [
+              0.0,
+              0.0,
+              -3.5
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.08,
+              1.08,
+              0.85
+            ],
+            "easing": "ease"
+          },
+          {
+            "tick": 12,
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "ease"
+          }
+        ],
+        "head_turret": [
+          {
+            "tick": 0,
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "linear"
+          },
+          {
+            "tick": 2,
+            "pos": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "rot": [
+              -10.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "ease"
+          },
+          {
+            "tick": 12,
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "easing": "ease"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:carrot_on_a_stick",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "animdemo:turret_kit",
+                "minecraft:custom_data": {
+                  "animdemo": {
+                    "id": "turret_kit"
+                  }
+                },
+                "minecraft:item_name": {
+                  "text": "Arcane Turret Kit",
+                  "italic": false,
+                  "color": "light_purple",
+                  "bold": true
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Right-click to deploy an Arcane Turret",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "text": "Punch a turret 3 times to dismantle & pick it up",
+                    "italic": false,
+                    "color": "gray"
+                  }
+                ],
+                "minecraft:rarity": "rare",
+                "minecraft:max_stack_size": 1,
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:use_cooldown": {
+                  "seconds": 0.5,
+                  "cooldown_group": "animdemo:turret_kit"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animdemo:item/entity_arcane_turret"
+  }
+}

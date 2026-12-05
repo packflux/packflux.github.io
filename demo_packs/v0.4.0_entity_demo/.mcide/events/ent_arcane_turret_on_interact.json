@@ -1,0 +1,23 @@
+{
+  "id": "ent_arcane_turret_on_interact",
+  "name": "Arcane Turret (On Interact)",
+  "enabled": true,
+  "trigger": "interacted_with_entity",
+  "handler": "entmod:entities/arcane_turret/on_interact",
+  "item_id": "",
+  "item_custom_data": "",
+  "item_slot": "mainhand",
+  "entity_type": "",
+  "entity_tag": "entmod.ent.arcane_turret",
+  "block_id": "",
+  "predicate": "",
+  "cooldown_ticks": 0,
+  "interval_ticks": 20,
+  "run_as": "server",
+  "from_dimension": "",
+  "to_dimension": "",
+  "raw_trigger": "minecraft:tick",
+  "raw_conditions": "{}",
+  "owner_type": "entity",
+  "owner_id": "arcane_turret"
+}

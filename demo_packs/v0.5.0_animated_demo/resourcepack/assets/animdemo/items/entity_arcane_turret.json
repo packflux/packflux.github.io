@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "animdemo:item/entity_arcane_turret"
+  }
+}

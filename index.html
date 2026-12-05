@@ -1,40 +1,7 @@
-<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PackFlux Browser (Pyodide) — Minecraft 1.21.11 IDE</title>
-  <link rel="stylesheet" href="css/ide.css" />
-  <script>
-    // Instruct bridge.js to boot the pure-Python core inside Pyodide in-browser
-    window.PACKFLUX_MODE = "pyodide";
-  </script>
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js"></script>
-</head>
+<head></head>
 <body>
-  <div id="pyodide-loader" class="pyodide-loader">
-    <div class="empty-card">
-      <h2>PackFlux <span class="accent">Browser</span></h2>
-      <p id="pyodide-status">Loading Python runtime (Pyodide) &amp; PackFlux core…</p>
-    </div>
-  </div>
-  <script>
-    // Dynamically fetch index.html body markup so desktop & browser share one UI definition
-    fetch("shell.html")
-      .then((r) => r.text())
-      .then((html) => {
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        const app = doc.getElementById("app");
-        const modals = doc.getElementById("modal-backdrop");
-        const ctx = doc.getElementById("ctx-menu");
-        if (app) document.body.appendChild(app);
-        if (modals) document.body.appendChild(modals);
-        if (ctx) document.body.appendChild(ctx);
-        const s = document.createElement("script");
-        s.type = "module";
-        s.src = "js/app.js";
-        document.body.appendChild(s);
-      });
-  </script>
-</body>
-</html>
+    <script>
+window.location.replace("https://packflux.github.io/v0.7.0/dist");
+    </script>
+</body></html>

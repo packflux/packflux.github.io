@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 94,
+    "min_format": [
+      94,
+      0
+    ],
+    "max_format": [
+      94,
+      1
+    ],
+    "description": "EntityDemo — Built with PackForge for Minecraft 1.21.11"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "arcane_golem",
+  "name": "Arcane Golem",
+  "name_color": "aqua",
+  "name_bold": true,
+  "name_visible": true,
+  "mode": "mob",
+  "base_entity": "minecraft:zombie",
+  "entity_tag": "entmod.ent.arcane_golem",
+  "extra_tags": [],
+  "no_ai": false,
+  "silent": false,
+  "invulnerable": false,
+  "no_gravity": false,
+  "glowing": false,
+  "persistent": true,
+  "invisible": false,
+  "death_loot_table": "",
+  "attributes": [
+    {
+      "id": "minecraft:max_health",
+      "base": 100.0
+    },
+    {
+      "id": "minecraft:movement_speed",
+      "base": 0.27
+    },
+    {
+      "id": "minecraft:attack_damage",
+      "base": 6.0
+    },
+    {
+      "id": "minecraft:knockback_resistance",
+      "base": 0.7
+    }
+  ],
+  "equipment": [
+    {
+      "slot": "mainhand",
+      "item": "custom:boss_blade",
+      "drop_chance": 0.35
+    }
+  ],
+  "display_rig": {
+    "enabled": true,
+    "use_custom_model": true,
+    "texture": "entmod:item/entity_arcane_golem",
+    "block_state": "minecraft:diamond_block",
+    "display_text": "Arcane Golem",
+    "billboard": "fixed",
+    "scale_x": 1.25,
+    "scale_y": 1.25,
+    "scale_z": 1.25,
+    "trans_y": -0.85,
+    "bright": false,
+    "hide_base_mob": true
+  },
+  "interaction": {
+    "enabled": false,
+    "width": 1.0,
+    "height": 1.5,
+    "response": true
+  },
+  "generate_spawn_item": true,
+  "spawn_egg_base": "minecraft:iron_golem_spawn_egg",
+  "listeners": [
+    {
+      "hook": "on_spawn",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "entmod:entities/arcane_golem/on_spawn",
+      "handler_path": "datapack/data/entmod/function/entities/arcane_golem/on_spawn.mcfunction"
+    },
+    {
+      "hook": "on_tick",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "entmod:entities/arcane_golem/on_tick",
+      "handler_path": "datapack/data/entmod/function/entities/arcane_golem/on_tick.mcfunction"
+    },
+    {
+      "hook": "on_hurt",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "entmod:entities/arcane_golem/on_hurt",
+      "handler_path": "datapack/data/entmod/function/entities/arcane_golem/on_hurt.mcfunction"
+    },
+    {
+      "hook": "on_death",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "entmod:entities/arcane_golem/on_death",
+      "handler_path": "datapack/data/entmod/function/entities/arcane_golem/on_death.mcfunction"
+    }
+  ]
+}

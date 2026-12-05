@@ -1,0 +1,76 @@
+{
+  "id": "arcane_turret",
+  "name": "Arcane Turret",
+  "name_color": "light_purple",
+  "name_bold": true,
+  "name_visible": true,
+  "mode": "display",
+  "base_entity": "minecraft:item_display",
+  "entity_tag": "animdemo.ent.arcane_turret",
+  "extra_tags": [],
+  "no_ai": false,
+  "silent": false,
+  "invulnerable": false,
+  "no_gravity": false,
+  "glowing": false,
+  "persistent": true,
+  "invisible": false,
+  "death_loot_table": "",
+  "attributes": [],
+  "equipment": [],
+  "display_rig": {
+    "enabled": true,
+    "use_custom_model": true,
+    "texture": "animdemo:item/entity_arcane_turret",
+    "block_state": "minecraft:diamond_block",
+    "display_text": "Arcane Turret",
+    "billboard": "fixed",
+    "scale_x": 1.5,
+    "scale_y": 1.5,
+    "scale_z": 1.5,
+    "trans_y": 0.5,
+    "bright": true,
+    "hide_base_mob": false
+  },
+  "animated_model": "arcane_turret_rig",
+  "default_anim": "scan",
+  "auto_locomotion": true,
+  "interaction": {
+    "enabled": true,
+    "width": 1.4,
+    "height": 1.8,
+    "response": true
+  },
+  "generate_spawn_item": false,
+  "spawn_egg_base": "minecraft:zombie_spawn_egg",
+  "listeners": [
+    {
+      "hook": "on_spawn",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "animdemo:entities/arcane_turret/on_spawn",
+      "handler_path": "datapack/data/animdemo/function/entities/arcane_turret/on_spawn.mcfunction"
+    },
+    {
+      "hook": "on_tick",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "animdemo:entities/arcane_turret/on_tick",
+      "handler_path": "datapack/data/animdemo/function/entities/arcane_turret/on_tick.mcfunction"
+    },
+    {
+      "hook": "on_interact",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "animdemo:entities/arcane_turret/on_interact",
+      "handler_path": "datapack/data/animdemo/function/entities/arcane_turret/on_interact.mcfunction"
+    },
+    {
+      "hook": "on_attack",
+      "enabled": true,
+      "cooldown_ticks": 0,
+      "handler": "animdemo:entities/arcane_turret/on_attack",
+      "handler_path": "datapack/data/animdemo/function/entities/arcane_turret/on_attack.mcfunction"
+    }
+  ]
+}

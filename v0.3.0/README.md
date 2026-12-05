@@ -1,4 +1,4 @@
-# PackFlux v0.4.0
+# PackForge v0.3.0
 
 A **`.mcfunction`-first IDE** for building mod-like **Minecraft 1.21.11** Datapacks + Resourcepacks — running completely in **userspace (no admin, zero `pip` packages, zero Node/npm build)** on **Windows, Linux, and Browser (Pyodide)**.
 
@@ -31,12 +31,12 @@ python run.py --datapack ~/.minecraft/saves/DevWorld/datapacks/my_dp --resourcep
 - **Attribute Modifiers & Equippable/Slot Menus:** Dynamic attribute modifier rows (all 28 1.21.11 attributes, operation, slot) + full `minecraft:equippable` slot/sound/asset/overlay menu.
 - **Per-Item Event Listeners & Generated Helpers:** Generates `_mcide/items/give_<id>.mcfunction`, `_mcide/items/<id>.json` (`set_components` loot table), `_mcide/items/holding_<id>.json` predicate, and wires per-item event listeners straight to your `.mcfunction` handlers.
 
-### Milestone 4 — Custom Entity Studio (v0.4.0)
-- **Mob & Display+Interaction Rig Modes:** Build custom boss mobs (1.21.11 attributes with auto-synced `Health`, 1.21.5+ `equipment`/`drop_chances` supporting PackFlux Custom Items, optional `item_display` passenger model) OR Display+Interaction rigs (`item_display`/`block_display`/`text_display` + `minecraft:interaction` hitbox).
-- **Spawn Eggs & Lifecycle Hooks:** Generates `summon_<id>`, `kill_<id>`, `give_spawn_<id>`, `is_<id>` predicate, and wires `on_spawn`, `on_tick`, `on_interact`, `on_hurt`, and `on_death` straight into your `.mcfunction` handlers.
-
 ## Running Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+
+---made with gemini 4 neon in google antigravity IDE---

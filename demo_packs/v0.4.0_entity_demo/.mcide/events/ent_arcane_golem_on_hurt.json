@@ -1,0 +1,23 @@
+{
+  "id": "ent_arcane_golem_on_hurt",
+  "name": "Arcane Golem (On Hurt)",
+  "enabled": true,
+  "trigger": "player_hurt_entity",
+  "handler": "entmod:entities/arcane_golem/on_hurt",
+  "item_id": "",
+  "item_custom_data": "",
+  "item_slot": "mainhand",
+  "entity_type": "",
+  "entity_tag": "entmod.ent.arcane_golem",
+  "block_id": "",
+  "predicate": "",
+  "cooldown_ticks": 0,
+  "interval_ticks": 20,
+  "run_as": "server",
+  "from_dimension": "",
+  "to_dimension": "",
+  "raw_trigger": "minecraft:tick",
+  "raw_conditions": "{}",
+  "owner_type": "entity",
+  "owner_id": "arcane_golem"
+}

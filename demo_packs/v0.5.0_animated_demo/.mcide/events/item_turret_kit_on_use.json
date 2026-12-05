@@ -1,0 +1,23 @@
+{
+  "id": "item_turret_kit_on_use",
+  "name": "Arcane Turret Kit (On Use)",
+  "enabled": true,
+  "trigger": "right_click_coas",
+  "handler": "animdemo:items/turret_kit/on_use",
+  "item_id": "minecraft:carrot_on_a_stick",
+  "item_custom_data": "{animdemo:{id:\"turret_kit\"}}",
+  "item_slot": "mainhand",
+  "entity_type": "",
+  "entity_tag": "",
+  "block_id": "",
+  "predicate": "",
+  "cooldown_ticks": 5,
+  "interval_ticks": 20,
+  "run_as": "server",
+  "from_dimension": "",
+  "to_dimension": "",
+  "raw_trigger": "minecraft:tick",
+  "raw_conditions": "{}",
+  "owner_type": "item",
+  "owner_id": "turret_kit"
+}

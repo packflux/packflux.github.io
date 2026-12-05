@@ -1,0 +1,23 @@
+{
+  "id": "ent_arcane_turret_on_tick",
+  "name": "Arcane Turret (On Tick)",
+  "enabled": true,
+  "trigger": "entity_tick",
+  "handler": "animdemo:entities/arcane_turret/on_tick",
+  "item_id": "",
+  "item_custom_data": "",
+  "item_slot": "mainhand",
+  "entity_type": "minecraft:item_display",
+  "entity_tag": "animdemo.ent.arcane_turret",
+  "block_id": "",
+  "predicate": "",
+  "cooldown_ticks": 0,
+  "interval_ticks": 20,
+  "run_as": "server",
+  "from_dimension": "",
+  "to_dimension": "",
+  "raw_trigger": "minecraft:tick",
+  "raw_conditions": "{}",
+  "owner_type": "entity",
+  "owner_id": "arcane_turret"
+}

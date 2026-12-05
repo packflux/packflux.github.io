@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PackForge — Minecraft 1.21.11 Datapack &amp; Resourcepack IDE</title>
+  <link rel="stylesheet" href="css/ide.css" />
+</head>
+<body>
+  <div id="app" class="ide-shell">
+    <!-- Top Toolbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-cube" aria-hidden="true"></span>
+          <span class="brand-name">PackForge</span>
+          <span class="badge badge-mc" id="mc-version-badge">1.21.11 · DP 94 · RP 75</span>
+        </div>
+        <div class="project-pill" id="project-pill" title="Active project">
+          <span id="project-name">Starter Pack</span>
+          <span class="pill-sep">/</span>
+          <span class="pill-ns" id="project-ns">starter</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="btn-new-project" title="Create a new 1.21.11 Datapack + Resourcepack project">New Project</button>
+        <button class="btn" id="btn-open-folder" title="Open an existing live Datapack/Resourcepack folder">Open Live Folder</button>
+        <button class="btn" id="btn-upload-zip" title="Upload an existing Datapack or Resourcepack .zip">Upload ZIP</button>
+        <div class="dropdown">
+          <button class="btn btn-primary" id="btn-export-menu">Export ZIP ▾</button>
+          <div class="dropdown-menu hidden" id="export-dropdown">
+            <button data-export="datapack">Datapack (.zip, vanilla format 94)</button>
+            <button data-export="resourcepack">Resourcepack (.zip, vanilla format 75)</button>
+            <button data-export="bundle">Both Packs Bundle (.zip)</button>
+          </div>
+        </div>
+        <button class="btn btn-subtle" id="btn-sync-plumbing" title="Safely sync _mcide/ load &amp; tick plumbing without touching user functions">Sync _mcide</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Body -->
+    <div class="workspace-body">
+      <!-- Left Activity Rail -->
+      <nav class="activity-rail" aria-label="Studios">
+        <button class="rail-btn active" data-view="code" title="Code &amp; .mcfunction IDE (Milestone 1)">
+          <span class="rail-icon">{ }</span>
+          <span class="rail-label">Code</span>
+        </button>
+        <button class="rail-btn" data-view="events" title="Event Listener Studio (Milestone 2)">
+          <span class="rail-icon">⚡</span>
+          <span class="rail-label">Events</span>
+        </button>
+        <button class="rail-btn" data-view="items" title="Custom Item Studio (Milestone 3)">
+          <span class="rail-icon">⚔</span>
+          <span class="rail-label">Items</span>
+        </button>
+        <button class="rail-btn" data-view="entities" title="Custom Entity Studio (Milestone 4)">
+          <span class="rail-icon">◈</span>
+          <span class="rail-label">Entities</span>
+        </button>
+        <button class="rail-btn" data-view="worldgen" title="Worldgen &amp; Dimensions (Milestone 5)">
+          <span class="rail-icon">⛰</span>
+          <span class="rail-label">World</span>
+        </button>
+        <button class="rail-btn" data-view="visuals" title="Dialogs, 3D Models &amp; Animations (Milestone 6)">
+          <span class="rail-icon">◫</span>
+          <span class="rail-label">WYSIWYG</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Explorer -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">PACK EXPLORER</span>
+          <div class="sidebar-header-actions">
+            <button class="icon-btn" id="btn-quick-open" title="Quick Open File (Ctrl+P)">⌕</button>
+            <button class="icon-btn" id="btn-refresh-tree" title="Refresh &amp; Re-index Workspace">↻</button>
+          </div>
+        </div>
+
+        <div class="tree-scroll" id="tree-scroll">
+          <section class="pack-section" data-pack="datapack">
+            <div class="pack-section-header">
+              <button class="section-toggle" data-toggle="datapack">▾</button>
+              <span class="pack-dot dot-dp"></span>
+              <span class="pack-title">DATAPACK</span>
+              <span class="pack-fmt">fmt 94</span>
+              <div class="section-actions">
+                <button class="icon-btn" data-new-file="datapack" title="New Datapack File">+F</button>
+                <button class="icon-btn" data-new-folder="datapack" title="New Datapack Folder">+D</button>
+              </div>
+            </div>
+            <div class="tree-nodes" id="tree-datapack"></div>
+          </section>
+
+          <section class="pack-section" data-pack="resourcepack">
+            <div class="pack-section-header">
+              <button class="section-toggle" data-toggle="resourcepack">▾</button>
+              <span class="pack-dot dot-rp"></span>
+              <span class="pack-title">RESOURCEPACK</span>
+              <span class="pack-fmt">fmt 75</span>
+              <div class="section-actions">
+                <button class="icon-btn" data-new-file="resourcepack" title="New Resourcepack File">+F</button>
+                <button class="icon-btn" data-new-folder="resourcepack" title="New Resourcepack Folder">+D</button>
+              </div>
+            </div>
+            <div class="tree-nodes" id="tree-resourcepack"></div>
+          </section>
+        </div>
+
+        <!-- Cross-Pack Symbol Summary -->
+        <div class="symbols-panel">
+          <div class="symbols-header">
+            <span>CROSS-PACK INDEX</span>
+            <span class="symbols-counts" id="symbols-counts">0 fn · 0 models</span>
+          </div>
+          <div class="symbols-list" id="symbols-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main Editor / Studio Area -->
+      <main class="main-stage">
+        <!-- Code View (Milestone 1) -->
+        <div id="view-code" class="stage-view active">
+          <div class="tabbar" id="tabbar">
+            <div class="tabs-scroll" id="tabs-list"></div>
+            <div class="tabbar-tools">
+              <button class="btn-mini" id="btn-save-file" title="Save File (Ctrl+S)">Save</button>
+              <button class="btn-mini" id="btn-goto-def" title="Go to Definition under cursor (F12)">Go to Def</button>
+            </div>
+          </div>
+
+          <div class="editor-banner hidden" id="generated-banner">
+            <span>⚠ Auto-generated <strong>_mcide</strong> plumbing file — PackForge may regenerate this file on Sync. Put your hand-written logic in user functions outside <code>_mcide/</code>.</span>
+          </div>
+
+          <div class="editor-container" id="editor-container">
+            <!-- Empty state -->
+            <div class="empty-state" id="editor-empty">
+              <div class="empty-card">
+                <h2>PackForge <span class="accent">1.21.11</span></h2>
+                <p>Select a <code>.mcfunction</code>, <code>.json</code>, or texture in the explorer—or press <kbd>Ctrl+P</kbd> to quick-open.</p>
+                <div class="shortcuts-grid">
+                  <div><kbd>Ctrl+Space</kbd> 1.21.11 Autocomplete</div>
+                  <div><kbd>F12</kbd> Go to Definition (DP ↔ RP)</div>
+                  <div><kbd>Ctrl+S</kbd> Save &amp; Live Re-index</div>
+                  <div><kbd>Ctrl+/</kbd> Toggle <code>#</code> Comment</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layered Code Editor -->
+            <div class="code-editor hidden" id="code-editor">
+              <div class="editor-gutter" id="editor-gutter"></div>
+              <div class="editor-surface" id="editor-surface">
+                <pre class="editor-highlight" id="editor-highlight" aria-hidden="true"></pre>
+                <textarea
+                  id="editor-textarea"
+                  class="editor-textarea"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  autocorrect="off"
+                ></textarea>
+              </div>
+              <!-- Floating Autocomplete Popup -->
+              <div class="ac-popup hidden" id="ac-popup" role="listbox">
+                <div class="ac-sig hidden" id="ac-sig"></div>
+                <div class="ac-list" id="ac-list"></div>
+                <div class="ac-doc" id="ac-doc"></div>
+              </div>
+            </div>
+
+            <!-- Image Previewer (for RP textures) -->
+            <div class="image-viewer hidden" id="image-viewer">
+              <div class="image-stage">
+                <img id="image-preview" alt="Texture preview" />
+              </div>
+              <div class="image-meta" id="image-meta"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Problems Panel -->
+          <section class="problems-panel" id="problems-panel">
+            <div class="problems-header">
+              <div class="problems-tabs">
+                <span class="problems-title">PROBLEMS</span>
+                <span class="problem-badge err" id="prob-err-count">0</span>
+                <span class="problem-badge warn" id="prob-warn-count">0</span>
+              </div>
+              <div class="problems-actions">
+                <button class="btn-mini" id="btn-scan-project">Scan Whole Project</button>
+                <button class="btn-mini" id="btn-toggle-problems">▾</button>
+              </div>
+            </div>
+            <div class="problems-list" id="problems-list">
+              <div class="problems-empty">No problems detected.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Milestone 2: Event Listener Studio -->
+        <div id="view-events" class="stage-view hidden"></div>
+
+        <!-- Milestone 3: Custom Item Studio -->
+        <div id="view-items" class="stage-view hidden"></div>
+
+        <!-- Upcoming Studio Placeholder Views (Milestones 4–6) -->
+        <div id="view-studio" class="stage-view hidden">
+          <div class="studio-placeholder" id="studio-placeholder-content"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <span class="status-chip" id="status-mode">In-Memory</span>
+        <span class="status-path" id="status-workspace" title="Workspace root">MemoryFS</span>
+      </div>
+      <div class="status-right">
+        <span id="status-cursor">Ln 1, Col 1</span>
+        <span id="status-lang">mcfunction</span>
+        <span id="status-toast" class="status-toast"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <!-- New Project Modal -->
+    <div class="modal hidden" id="modal-new-project">
+      <div class="modal-header">
+        <h3>New 1.21.11 Datapack + Resourcepack Project</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Project Name</span>
+          <input type="text" id="np-name" value="My Awesome Pack" />
+        </label>
+        <label class="field">
+          <span>Namespace <small>(lowercase a-z, 0-9, _ - .)</small></span>
+          <input type="text" id="np-namespace" value="awesome_pack" />
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <input type="text" id="np-desc" value="Custom mod-like 1.21.11 pack" />
+        </label>
+        <label class="field" id="np-dir-field">
+          <span>Save Folder on Disk <small>(leave blank for in-memory workspace)</small></span>
+          <div class="input-with-btn">
+            <input type="text" id="np-dir" placeholder="e.g. ~/projs/my_pack" />
+            <button class="btn" type="button" data-browse-target="np-dir">Browse…</button>
+          </div>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn modal-close">Cancel</button>
+        <button class="btn btn-primary" id="np-submit">Create Project</button>
+      </div>
+    </div>
+
+    <!-- Open Live Folder Modal -->
+    <div class="modal hidden" id="modal-open-folder">
+      <div class="modal-header">
+        <h3>Open Live Datapack / Resourcepack Folder</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">Point at a PackForge project folder (<code>datapack/</code> + <code>resourcepack/</code>), a raw pack folder, or mount separate live Datapack &amp; Resourcepack folders.</p>
+        <label class="field">
+          <span>Project or Single Pack Folder</span>
+          <div class="input-with-btn">
+            <input type="text" id="of-project" placeholder="e.g. C:\Users\...\saves\World\datapacks\my_dp" />
+            <button class="btn" type="button" data-browse-target="of-project">Browse…</button>
+          </div>
+        </label>
+        <div class="divider-label">OR MOUNT SEPARATE LIVE PACKS</div>
+        <label class="field">
+          <span>Live Datapack Folder</span>
+          <div class="input-with-btn">
+            <input type="text" id="of-dp" placeholder="Optional: path to datapack folder" />
+            <button class="btn" type="button" data-browse-target="of-dp">Browse…</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>Live Resourcepack Folder</span>
+          <div class="input-with-btn">
+            <input type="text" id="of-rp" placeholder="Optional: path to resourcepack folder" />
+            <button class="btn" type="button" data-browse-target="of-rp">Browse…</button>
+          </div>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn modal-close">Cancel</button>
+        <button class="btn btn-primary" id="of-submit">Open Live</button>
+      </div>
+    </div>
+
+    <!-- Directory Browser Sub-Modal -->
+    <div class="modal hidden" id="modal-dir-browser">
+      <div class="modal-header">
+        <h3>Choose Folder</h3>
+        <button class="icon-btn" id="db-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dir-bar">
+          <button class="btn-mini" id="db-up">↑ Up</button>
+          <button class="btn-mini" id="db-home">Home</button>
+          <input type="text" id="db-current" />
+          <button class="btn-mini" id="db-go">Go</button>
+        </div>
+        <div class="dir-list" id="db-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="db-cancel">Cancel</button>
+        <button class="btn btn-primary" id="db-select">Use This Folder</button>
+      </div>
+    </div>
+
+    <!-- Upload ZIP Modal -->
+    <div class="modal hidden" id="modal-upload-zip">
+      <div class="modal-header">
+        <h3>Upload Datapack / Resourcepack ZIP</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dropzone" id="zip-dropzone">
+          <input type="file" id="zip-file-input" accept=".zip" />
+          <p id="zip-drop-label">Drop a <code>.zip</code> pack here or click to choose</p>
+        </div>
+        <label class="field">
+          <span>Import Target</span>
+          <select id="zip-target">
+            <option value="auto">Auto-detect (datapack / resourcepack / both)</option>
+            <option value="datapack">Datapack</option>
+            <option value="resourcepack">Resourcepack</option>
+            <option value="both">Combined Bundle (datapack/ + resourcepack/)</option>
+          </select>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="zip-clear" />
+          <span>Replace existing files in target pack before importing</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn modal-close">Cancel</button>
+        <button class="btn btn-primary" id="zip-submit">Import ZIP</button>
+      </div>
+    </div>
+
+    <!-- Quick Open Modal (Ctrl+P) -->
+    <div class="modal modal-compact hidden" id="modal-quick-open">
+      <div class="modal-body">
+        <input type="text" id="qo-input" class="qo-input" placeholder="Jump to file in datapack or resourcepack..." />
+        <div class="qo-results" id="qo-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Menu for Explorer -->
+  <div class="ctx-menu hidden" id="ctx-menu">
+    <button data-ctx="new-file">New File Here</button>
+    <button data-ctx="new-folder">New Folder Here</button>
+    <button data-ctx="rename">Rename…</button>
+    <button data-ctx="delete" class="danger">Delete</button>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
